@@ -1,0 +1,10 @@
+pandas>=2.2
+numpy>=1.26
+statsmodels>=0.14
+scipy>=1.13
+matplotlib>=3.9
+seaborn>=0.13
+snownlp>=0.12.3
+# Optional (only needed to re-render the 2-page PDF)
+pygments>=2.18
+pypdf>=4.0

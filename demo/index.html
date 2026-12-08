@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JD.com Review Rating Distortion | Interactive Companion</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Consumer Rating Distortion in JD.com Reviews</h1>
+      <p class="subtitle">
+        Interactive companion to my UChicago MS in Applied Data Science programming supplement (N = 69,300 Chinese e-commerce reviews, 2004-2014).
+      </p>
+      <div class="meta-links">
+        <span>Lingyun Zhu</span>
+        <a href="https://github.com/ChrissyLing/jd-review-analytics" target="_blank" rel="noreferrer">GitHub Repo</a>
+        <a href="https://zhulingyun.vercel.app" target="_blank" rel="noreferrer">Portfolio</a>
+        <a href="https://huggingface.co/datasets/dirtycomputer/JD_review" target="_blank" rel="noreferrer">Dataset (Hugging Face)</a>
+      </div>
+    </header>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-label">Cleaned Sample</div>
+        <div class="kpi-val" id="kpi-total">-</div>
+        <div class="kpi-sub" id="kpi-splits">-</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Holdout R2</div>
+        <div class="kpi-val" id="kpi-r2">-</div>
+        <div class="kpi-sub" id="kpi-r2-sub">-</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">5-Star Score &lt; 0.35</div>
+        <div class="kpi-val" id="kpi-dist">-</div>
+        <div class="kpi-sub">Identical across splits</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Flagged Length Gap</div>
+        <div class="kpi-val" id="kpi-len-gap">-</div>
+        <div class="kpi-sub">Longer than normal 5-star</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. Sensitivity to the Sentiment Cutoff</h2>
+      <p class="section-note">
+        Adjust the SnowNLP sentiment threshold to see how the share and average length of flagged 5-star reviews track identically across the Primary and Holdout splits.
+      </p>
+      <div class="panel">
+        <div class="control-bar">
+          <label for="thresh-slider">Flag 5-star reviews with sentiment score:</label>
+          <div class="slider-group">
+            <input id="thresh-slider" type="range" min="0.05" max="0.50" step="0.01" value="0.35" />
+            <span class="readout" id="thresh-readout">&lt; 0.35</span>
+          </div>
+        </div>
+        <div class="split-grid">
+          <div class="chart-wrap">
+            <svg id="thresh-svg" viewBox="0 0 440 210" aria-label="Share of 5-star reviews below sentiment cutoff"></svg>
+            <div class="legend">
+              <span><i class="swatch solid-maroon"></i>Primary split</span>
+              <span><i class="swatch dashed-blue"></i>Holdout split</span>
+            </div>
+          </div>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Split</th>
+                  <th>Flagged</th>
+                  <th>Share</th>
+                  <th>Norm len</th>
+                  <th>Flag len</th>
+                </tr>
+              </thead>
+              <tbody id="thresh-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. HC3 Robust OLS &amp; Review Length Interaction</h2>
+      <p class="section-note">
+        Move the review length slider to compare predicted star ratings against a short review baseline (25th percentile, 16 chars). All variance inflation factors are below 1.10.
+      </p>
+      <div class="panel">
+        <div class="control-bar">
+          <label for="len-slider">Simulated review length:</label>
+          <div class="slider-group">
+            <input id="len-slider" type="range" min="5" max="250" step="1" value="46" />
+            <span class="readout" id="len-readout">46 chars</span>
+          </div>
+        </div>
+        <div class="split-grid">
+          <div class="chart-wrap">
+            <svg id="ols-svg" viewBox="0 0 440 220" aria-label="Predicted star rating by sentiment and review length"></svg>
+            <div class="legend">
+              <span><i class="swatch solid-blue"></i>Short baseline (P25 = 16 chars)</span>
+              <span><i class="swatch solid-maroon"></i>Selected length</span>
+            </div>
+            <p class="section-note" id="delta-summary" style="margin: 8px 0 0; font-size: 12.5px;"></p>
+          </div>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Term</th>
+                  <th>Coef</th>
+                  <th>HC3 SE</th>
+                  <th>t</th>
+                  <th>VIF</th>
+                </tr>
+              </thead>
+              <tbody id="ols-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Real Flagged 5-Star Reviews (Construct Validity Check)</h2>
+      <p class="section-note" id="sample-count-note"></p>
+      <div class="sample-list" id="sample-list"></div>
+    </section>
+
+    <footer>
+      Results are associational rather than causal. Summary values are precomputed from Hugging Face <code>dirtycomputer/JD_review</code> via <code>scripts/export_demo_data.py</code>.
+    </footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

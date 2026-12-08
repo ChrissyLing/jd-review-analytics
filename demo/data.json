@@ -1,0 +1,662 @@
+{
+  "meta": {
+    "total_n": 69300,
+    "primary_n": 29680,
+    "holdout_n": 39620,
+    "five_star_primary_n": 16808,
+    "five_star_holdout_n": 22361,
+    "sent_mean": 0.7604342182614554,
+    "sent_std": 0.33301595915412524,
+    "len_mean": 38.88311994609165,
+    "len_std": 38.22860595137333,
+    "len_p25": 16.0,
+    "len_p50": 25.0,
+    "len_p75": 46.0
+  },
+  "ols": {
+    "params": {
+      "const": 3.300066,
+      "sentiment_score": 1.394604,
+      "review_length": -0.002558,
+      "interaction_z": -0.030043
+    },
+    "se": [
+      0.0211,
+      0.0219,
+      0.0002,
+      0.0064
+    ],
+    "t": [
+      156.68,
+      63.77,
+      -15.19,
+      -4.68
+    ],
+    "vif": [
+      null,
+      1.082,
+      1.0294,
+      1.0973
+    ],
+    "train_r2": 0.2041,
+    "holdout_r2": 0.2028,
+    "rmse": 0.9495
+  },
+  "thresholds": [
+    {
+      "t": 0.05,
+      "primary_n": 444,
+      "primary_pct": 2.64,
+      "primary_len_norm": 34.72,
+      "primary_len_dist": 80.28,
+      "holdout_n": 629,
+      "holdout_pct": 2.81,
+      "holdout_len_norm": 35.33,
+      "holdout_len_dist": 79.77
+    },
+    {
+      "t": 0.06,
+      "primary_n": 483,
+      "primary_pct": 2.87,
+      "primary_len_norm": 34.68,
+      "primary_len_dist": 77.76,
+      "holdout_n": 692,
+      "holdout_pct": 3.09,
+      "holdout_len_norm": 35.32,
+      "holdout_len_dist": 76.32
+    },
+    {
+      "t": 0.07,
+      "primary_n": 516,
+      "primary_pct": 3.07,
+      "primary_len_norm": 34.66,
+      "primary_len_dist": 75.7,
+      "holdout_n": 734,
+      "holdout_pct": 3.28,
+      "holdout_len_norm": 35.29,
+      "holdout_len_dist": 74.65
+    },
+    {
+      "t": 0.08,
+      "primary_n": 548,
+      "primary_pct": 3.26,
+      "primary_len_norm": 34.63,
+      "primary_len_dist": 74.22,
+      "holdout_n": 772,
+      "holdout_pct": 3.45,
+      "holdout_len_norm": 35.27,
+      "holdout_len_dist": 73.47
+    },
+    {
+      "t": 0.09,
+      "primary_n": 580,
+      "primary_pct": 3.45,
+      "primary_len_norm": 34.61,
+      "primary_len_dist": 72.47,
+      "holdout_n": 814,
+      "holdout_pct": 3.64,
+      "holdout_len_norm": 35.24,
+      "holdout_len_dist": 72.06
+    },
+    {
+      "t": 0.1,
+      "primary_n": 602,
+      "primary_pct": 3.58,
+      "primary_len_norm": 34.6,
+      "primary_len_dist": 71.5,
+      "holdout_n": 864,
+      "holdout_pct": 3.86,
+      "holdout_len_norm": 35.24,
+      "holdout_len_dist": 70.17
+    },
+    {
+      "t": 0.11,
+      "primary_n": 632,
+      "primary_pct": 3.76,
+      "primary_len_norm": 34.58,
+      "primary_len_dist": 70.11,
+      "holdout_n": 918,
+      "holdout_pct": 4.11,
+      "holdout_len_norm": 35.22,
+      "holdout_len_dist": 68.37
+    },
+    {
+      "t": 0.12,
+      "primary_n": 675,
+      "primary_pct": 4.02,
+      "primary_len_norm": 34.57,
+      "primary_len_dist": 68.15,
+      "holdout_n": 954,
+      "holdout_pct": 4.27,
+      "holdout_len_norm": 35.21,
+      "holdout_len_dist": 67.37
+    },
+    {
+      "t": 0.13,
+      "primary_n": 709,
+      "primary_pct": 4.22,
+      "primary_len_norm": 34.57,
+      "primary_len_dist": 66.56,
+      "holdout_n": 993,
+      "holdout_pct": 4.44,
+      "holdout_len_norm": 35.21,
+      "holdout_len_dist": 66.19
+    },
+    {
+      "t": 0.14,
+      "primary_n": 742,
+      "primary_pct": 4.41,
+      "primary_len_norm": 34.57,
+      "primary_len_dist": 65.1,
+      "holdout_n": 1031,
+      "holdout_pct": 4.61,
+      "holdout_len_norm": 35.2,
+      "holdout_len_dist": 65.26
+    },
+    {
+      "t": 0.15,
+      "primary_n": 763,
+      "primary_pct": 4.54,
+      "primary_len_norm": 34.57,
+      "primary_len_dist": 64.38,
+      "holdout_n": 1074,
+      "holdout_pct": 4.8,
+      "holdout_len_norm": 35.2,
+      "holdout_len_dist": 64.07
+    },
+    {
+      "t": 0.16,
+      "primary_n": 789,
+      "primary_pct": 4.69,
+      "primary_len_norm": 34.58,
+      "primary_len_dist": 63.19,
+      "holdout_n": 1115,
+      "holdout_pct": 4.99,
+      "holdout_len_norm": 35.17,
+      "holdout_len_dist": 63.57
+    },
+    {
+      "t": 0.17,
+      "primary_n": 818,
+      "primary_pct": 4.87,
+      "primary_len_norm": 34.58,
+      "primary_len_dist": 62.11,
+      "holdout_n": 1152,
+      "holdout_pct": 5.15,
+      "holdout_len_norm": 35.17,
+      "holdout_len_dist": 62.72
+    },
+    {
+      "t": 0.18,
+      "primary_n": 841,
+      "primary_pct": 5.0,
+      "primary_len_norm": 34.56,
+      "primary_len_dist": 61.73,
+      "holdout_n": 1195,
+      "holdout_pct": 5.34,
+      "holdout_len_norm": 35.15,
+      "holdout_len_dist": 62.02
+    },
+    {
+      "t": 0.19,
+      "primary_n": 874,
+      "primary_pct": 5.2,
+      "primary_len_norm": 34.55,
+      "primary_len_dist": 60.81,
+      "holdout_n": 1234,
+      "holdout_pct": 5.52,
+      "holdout_len_norm": 35.15,
+      "holdout_len_dist": 61.24
+    },
+    {
+      "t": 0.2,
+      "primary_n": 902,
+      "primary_pct": 5.37,
+      "primary_len_norm": 34.55,
+      "primary_len_dist": 60.13,
+      "holdout_n": 1265,
+      "holdout_pct": 5.66,
+      "holdout_len_norm": 35.15,
+      "holdout_len_dist": 60.5
+    },
+    {
+      "t": 0.21,
+      "primary_n": 930,
+      "primary_pct": 5.53,
+      "primary_len_norm": 34.55,
+      "primary_len_dist": 59.29,
+      "holdout_n": 1294,
+      "holdout_pct": 5.79,
+      "holdout_len_norm": 35.15,
+      "holdout_len_dist": 59.9
+    },
+    {
+      "t": 0.22,
+      "primary_n": 968,
+      "primary_pct": 5.76,
+      "primary_len_norm": 34.56,
+      "primary_len_dist": 58.2,
+      "holdout_n": 1328,
+      "holdout_pct": 5.94,
+      "holdout_len_norm": 35.14,
+      "holdout_len_dist": 59.42
+    },
+    {
+      "t": 0.23,
+      "primary_n": 992,
+      "primary_pct": 5.9,
+      "primary_len_norm": 34.56,
+      "primary_len_dist": 57.64,
+      "holdout_n": 1354,
+      "holdout_pct": 6.06,
+      "holdout_len_norm": 35.15,
+      "holdout_len_dist": 58.92
+    },
+    {
+      "t": 0.24,
+      "primary_n": 1019,
+      "primary_pct": 6.06,
+      "primary_len_norm": 34.54,
+      "primary_len_dist": 57.26,
+      "holdout_n": 1383,
+      "holdout_pct": 6.18,
+      "holdout_len_norm": 35.14,
+      "holdout_len_dist": 58.48
+    },
+    {
+      "t": 0.25,
+      "primary_n": 1057,
+      "primary_pct": 6.29,
+      "primary_len_norm": 34.56,
+      "primary_len_dist": 56.24,
+      "holdout_n": 1423,
+      "holdout_pct": 6.36,
+      "holdout_len_norm": 35.14,
+      "holdout_len_dist": 57.78
+    },
+    {
+      "t": 0.26,
+      "primary_n": 1087,
+      "primary_pct": 6.47,
+      "primary_len_norm": 34.55,
+      "primary_len_dist": 55.72,
+      "holdout_n": 1474,
+      "holdout_pct": 6.59,
+      "holdout_len_norm": 35.16,
+      "holdout_len_dist": 56.74
+    },
+    {
+      "t": 0.27,
+      "primary_n": 1118,
+      "primary_pct": 6.65,
+      "primary_len_norm": 34.56,
+      "primary_len_dist": 54.98,
+      "holdout_n": 1520,
+      "holdout_pct": 6.8,
+      "holdout_len_norm": 35.17,
+      "holdout_len_dist": 55.97
+    },
+    {
+      "t": 0.28,
+      "primary_n": 1149,
+      "primary_pct": 6.84,
+      "primary_len_norm": 34.57,
+      "primary_len_dist": 54.3,
+      "holdout_n": 1556,
+      "holdout_pct": 6.96,
+      "holdout_len_norm": 35.18,
+      "holdout_len_dist": 55.35
+    },
+    {
+      "t": 0.29,
+      "primary_n": 1173,
+      "primary_pct": 6.98,
+      "primary_len_norm": 34.57,
+      "primary_len_dist": 53.87,
+      "holdout_n": 1597,
+      "holdout_pct": 7.14,
+      "holdout_len_norm": 35.2,
+      "holdout_len_dist": 54.63
+    },
+    {
+      "t": 0.3,
+      "primary_n": 1199,
+      "primary_pct": 7.13,
+      "primary_len_norm": 34.57,
+      "primary_len_dist": 53.51,
+      "holdout_n": 1632,
+      "holdout_pct": 7.3,
+      "holdout_len_norm": 35.21,
+      "holdout_len_dist": 54.08
+    },
+    {
+      "t": 0.31,
+      "primary_n": 1234,
+      "primary_pct": 7.34,
+      "primary_len_norm": 34.57,
+      "primary_len_dist": 52.91,
+      "holdout_n": 1657,
+      "holdout_pct": 7.41,
+      "holdout_len_norm": 35.22,
+      "holdout_len_dist": 53.69
+    },
+    {
+      "t": 0.32,
+      "primary_n": 1255,
+      "primary_pct": 7.47,
+      "primary_len_norm": 34.59,
+      "primary_len_dist": 52.41,
+      "holdout_n": 1688,
+      "holdout_pct": 7.55,
+      "holdout_len_norm": 35.22,
+      "holdout_len_dist": 53.34
+    },
+    {
+      "t": 0.33,
+      "primary_n": 1288,
+      "primary_pct": 7.66,
+      "primary_len_norm": 34.57,
+      "primary_len_dist": 52.22,
+      "holdout_n": 1732,
+      "holdout_pct": 7.75,
+      "holdout_len_norm": 35.22,
+      "holdout_len_dist": 52.82
+    },
+    {
+      "t": 0.34,
+      "primary_n": 1317,
+      "primary_pct": 7.84,
+      "primary_len_norm": 34.56,
+      "primary_len_dist": 51.9,
+      "holdout_n": 1765,
+      "holdout_pct": 7.89,
+      "holdout_len_norm": 35.23,
+      "holdout_len_dist": 52.44
+    },
+    {
+      "t": 0.35,
+      "primary_n": 1347,
+      "primary_pct": 8.01,
+      "primary_len_norm": 34.56,
+      "primary_len_dist": 51.54,
+      "holdout_n": 1794,
+      "holdout_pct": 8.02,
+      "holdout_len_norm": 35.23,
+      "holdout_len_dist": 52.08
+    },
+    {
+      "t": 0.36,
+      "primary_n": 1378,
+      "primary_pct": 8.2,
+      "primary_len_norm": 34.56,
+      "primary_len_dist": 51.11,
+      "holdout_n": 1835,
+      "holdout_pct": 8.21,
+      "holdout_len_norm": 35.24,
+      "holdout_len_dist": 51.63
+    },
+    {
+      "t": 0.37,
+      "primary_n": 1416,
+      "primary_pct": 8.42,
+      "primary_len_norm": 34.55,
+      "primary_len_dist": 50.77,
+      "holdout_n": 1868,
+      "holdout_pct": 8.35,
+      "holdout_len_norm": 35.25,
+      "holdout_len_dist": 51.22
+    },
+    {
+      "t": 0.38,
+      "primary_n": 1453,
+      "primary_pct": 8.64,
+      "primary_len_norm": 34.55,
+      "primary_len_dist": 50.38,
+      "holdout_n": 1899,
+      "holdout_pct": 8.49,
+      "holdout_len_norm": 35.26,
+      "holdout_len_dist": 50.9
+    },
+    {
+      "t": 0.39,
+      "primary_n": 1489,
+      "primary_pct": 8.86,
+      "primary_len_norm": 34.58,
+      "primary_len_dist": 49.72,
+      "holdout_n": 1929,
+      "holdout_pct": 8.63,
+      "holdout_len_norm": 35.25,
+      "holdout_len_dist": 50.67
+    },
+    {
+      "t": 0.4,
+      "primary_n": 1518,
+      "primary_pct": 9.03,
+      "primary_len_norm": 34.57,
+      "primary_len_dist": 49.47,
+      "holdout_n": 1973,
+      "holdout_pct": 8.82,
+      "holdout_len_norm": 35.27,
+      "holdout_len_dist": 50.14
+    },
+    {
+      "t": 0.41,
+      "primary_n": 1546,
+      "primary_pct": 9.2,
+      "primary_len_norm": 34.59,
+      "primary_len_dist": 49.03,
+      "holdout_n": 2017,
+      "holdout_pct": 9.02,
+      "holdout_len_norm": 35.26,
+      "holdout_len_dist": 49.9
+    },
+    {
+      "t": 0.42,
+      "primary_n": 1573,
+      "primary_pct": 9.36,
+      "primary_len_norm": 34.62,
+      "primary_len_dist": 48.54,
+      "holdout_n": 2052,
+      "holdout_pct": 9.18,
+      "holdout_len_norm": 35.28,
+      "holdout_len_dist": 49.52
+    },
+    {
+      "t": 0.43,
+      "primary_n": 1615,
+      "primary_pct": 9.61,
+      "primary_len_norm": 34.63,
+      "primary_len_dist": 48.09,
+      "holdout_n": 2093,
+      "holdout_pct": 9.36,
+      "holdout_len_norm": 35.29,
+      "holdout_len_dist": 49.09
+    },
+    {
+      "t": 0.44,
+      "primary_n": 1647,
+      "primary_pct": 9.8,
+      "primary_len_norm": 34.65,
+      "primary_len_dist": 47.63,
+      "holdout_n": 2148,
+      "holdout_pct": 9.61,
+      "holdout_len_norm": 35.31,
+      "holdout_len_dist": 48.58
+    },
+    {
+      "t": 0.45,
+      "primary_n": 1684,
+      "primary_pct": 10.02,
+      "primary_len_norm": 34.65,
+      "primary_len_dist": 47.31,
+      "holdout_n": 2196,
+      "holdout_pct": 9.82,
+      "holdout_len_norm": 35.32,
+      "holdout_len_dist": 48.2
+    },
+    {
+      "t": 0.46,
+      "primary_n": 1716,
+      "primary_pct": 10.21,
+      "primary_len_norm": 34.67,
+      "primary_len_dist": 46.93,
+      "holdout_n": 2237,
+      "holdout_pct": 10.0,
+      "holdout_len_norm": 35.34,
+      "holdout_len_dist": 47.81
+    },
+    {
+      "t": 0.47,
+      "primary_n": 1757,
+      "primary_pct": 10.45,
+      "primary_len_norm": 34.68,
+      "primary_len_dist": 46.53,
+      "holdout_n": 2286,
+      "holdout_pct": 10.22,
+      "holdout_len_norm": 35.33,
+      "holdout_len_dist": 47.58
+    },
+    {
+      "t": 0.48,
+      "primary_n": 1795,
+      "primary_pct": 10.68,
+      "primary_len_norm": 34.7,
+      "primary_len_dist": 46.09,
+      "holdout_n": 2332,
+      "holdout_pct": 10.43,
+      "holdout_len_norm": 35.35,
+      "holdout_len_dist": 47.18
+    },
+    {
+      "t": 0.49,
+      "primary_n": 1820,
+      "primary_pct": 10.83,
+      "primary_len_norm": 34.72,
+      "primary_len_dist": 45.8,
+      "holdout_n": 2387,
+      "holdout_pct": 10.67,
+      "holdout_len_norm": 35.39,
+      "holdout_len_dist": 46.63
+    },
+    {
+      "t": 0.5,
+      "primary_n": 1855,
+      "primary_pct": 11.04,
+      "primary_len_norm": 34.73,
+      "primary_len_dist": 45.5,
+      "holdout_n": 2432,
+      "holdout_pct": 10.88,
+      "holdout_len_norm": 35.39,
+      "holdout_len_dist": 46.35
+    }
+  ],
+  "stars": [
+    {
+      "star": 1,
+      "n": 2745,
+      "mean": 0.293,
+      "q25": 0.001,
+      "median": 0.057,
+      "q75": 0.606,
+      "below_035_pct": 67.58
+    },
+    {
+      "star": 2,
+      "n": 2604,
+      "mean": 0.407,
+      "q25": 0.025,
+      "median": 0.281,
+      "q75": 0.808,
+      "below_035_pct": 53.76
+    },
+    {
+      "star": 3,
+      "n": 7889,
+      "mean": 0.577,
+      "q25": 0.17,
+      "median": 0.674,
+      "q75": 0.962,
+      "below_035_pct": 33.92
+    },
+    {
+      "star": 4,
+      "n": 16893,
+      "mean": 0.756,
+      "q25": 0.613,
+      "median": 0.932,
+      "q75": 0.994,
+      "below_035_pct": 16.5
+    },
+    {
+      "star": 5,
+      "n": 39169,
+      "mean": 0.854,
+      "q25": 0.849,
+      "median": 0.974,
+      "q75": 0.998,
+      "below_035_pct": 8.02
+    }
+  ],
+  "samples": [
+    {
+      "review_id": "TRAIN_28585",
+      "split": "primary",
+      "rating": 5,
+      "sentiment": 0.0,
+      "length": 84,
+      "tag": "True rating distortion",
+      "zh": "擦,写个评论还得你们审核,你卓越亚马逊把差评都删除掉,就光留好的啊!有屁用,发货从来就没有准时过,要不你就把送货日期写的晚两天,要不就准时送!垃圾!下次不来这买东西了!",
+      "en": "Even posting a review needs approval—negative reviews get deleted and only good ones stay. Delivery is never on time. Either push back the promised date or ship on time. Never buying here again."
+    },
+    {
+      "review_id": "TRAIN_19798",
+      "split": "primary",
+      "rating": 5,
+      "sentiment": 0.002,
+      "length": 35,
+      "tag": "Logistics complaint in 5-star",
+      "zh": "包装袋破了,书一角还是湿的,还粘了些黑色的东西……不得不鄙视卓越的快递",
+      "en": "The package arrived torn, one corner of the book was wet with black smudges on it... really disappointed in the delivery."
+    },
+    {
+      "review_id": "TRAIN_1",
+      "split": "holdout",
+      "rating": 5,
+      "sentiment": 0.998,
+      "length": 38,
+      "tag": "Missing promotion in 5-star",
+      "zh": "不过这本书没有赠送什么代金券。体现不出以前的正版图书送网站学习代金券的特点。",
+      "en": "However, this book did not include any voucher. It lacks the online learning coupon that genuine editions used to come with."
+    },
+    {
+      "review_id": "TRAIN_18814",
+      "split": "holdout",
+      "rating": 5,
+      "sentiment": 0.062,
+      "length": 67,
+      "tag": "Mixed feedback (product + flaw)",
+      "zh": "手机不错,是国行无拆封,到手玩了一个晚上,没什么问题,就是玩久点温度高点,电量也有点担心掉的快,现在正在更新,店家服务也很好,送张贴膜",
+      "en": "Phone is decent and sealed, worked fine for one evening, except it heats up during longer use and battery drains a bit fast. Updating now; seller service is good."
+    },
+    {
+      "review_id": "TRAIN_39528",
+      "split": "holdout",
+      "rating": 5,
+      "sentiment": 0.114,
+      "length": 34,
+      "tag": "Mixed feedback (minor defects)",
+      "zh": "还不错,就是外壳不是黑色的,很光,容易留指纹,质量也可以。有点费油。",
+      "en": "Not bad overall, except the shell isn't black, gets glossy and collects fingerprints easily. Quality is okay, though it burns through fuel a bit fast."
+    },
+    {
+      "review_id": "TRAIN_53110",
+      "split": "primary",
+      "rating": 5,
+      "sentiment": 0.018,
+      "length": 71,
+      "tag": "Lexicon edge case (SnowNLP limit)",
+      "zh": "看到有买其他款高夫评论说封条断裂的,我这个没问题,但有点歪了,应该是运送过程中颠簸让盖子产生了一点旋转,不知是否对应了其他买家的状况,仅供参考",
+      "en": "Saw other buyers mention broken seals—mine is intact, just slightly crooked, probably shifted during transit. Sharing for reference."
+    }
+  ]
+}
