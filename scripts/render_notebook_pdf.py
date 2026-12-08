@@ -298,7 +298,7 @@ def build_html(cells: list[tuple[str, str]], svg_b64: str) -> str:
     <p class="link-line">
       <a href="https://github.com/ChrissyLing/jd-review-analytics">https://github.com/ChrissyLing/jd-review-analytics</a>
       &nbsp;|&nbsp;
-      <a href="https://jd-review-analytics.vercel.app">https://jd-review-analytics.vercel.app</a>
+      <a href="https://jd-review-analytics-fw3f.vercel.app">https://jd-review-analytics-fw3f.vercel.app</a>
     </p>
     <div class="overview">
       <p><strong>Overview:</strong> Examines how SnowNLP text sentiment and review length associate with 1-5 star ratings across 69,300 JD.com reviews (2004-2014), and measures low-sentiment complaints embedded inside 5-star ratings.</p>

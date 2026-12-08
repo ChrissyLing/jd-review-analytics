@@ -1,7 +1,7 @@
 # JD.com consumer review analysis (Python)
 # Source: Hugging Face dirtycomputer/JD_review (pre-scored with SnowNLP)
 # Repo: https://github.com/ChrissyLing/jd-review-analytics
-# Demo: https://jd-review-analytics.vercel.app
+# Demo: https://jd-review-analytics-fw3f.vercel.app
 
 from __future__ import annotations
 from pathlib import Path

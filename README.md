@@ -2,6 +2,8 @@
 
 Code and reproducibility files for my UChicago MS in Applied Data Science programming supplement.
 
+- Interactive Demo: https://jd-review-analytics-fw3f.vercel.app
+
 ## Dataset
 Source: Hugging Face [`dirtycomputer/JD_review`](https://huggingface.co/datasets/dirtycomputer/JD_review) (70,000 Chinese e-commerce reviews).
 
