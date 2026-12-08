@@ -19,7 +19,7 @@ from pypdf import PdfReader
 BASE_DIR = Path(__file__).resolve().parents[1]
 FIG_PATH = BASE_DIR / "outputs" / "review_distortion_nb.svg"
 HTML_PATH = BASE_DIR / "outputs" / "uchicago_ads_notebook.html"
-PDF_PATH = BASE_DIR / "outputs" / "Lingyun_Zhu_UChicago_ADS_Programming_Supplement.pdf"
+PDF_PATH = BASE_DIR / "outputs" / "Lingyun_Zhu_JD_Review_Rating_Distortion_v2.pdf"
 CHROME_BIN = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
 CELL_1 = """import numpy as np
@@ -28,23 +28,22 @@ import pandas as pd
 raw = pd.read_csv("data/jd_reviews_scored.csv", encoding="utf-8-sig")
 print(raw.shape)"""
 
-CELL_2 = """# Parse Unix timestamps and numeric columns before domain filtering.
+CELL_2 = """# 1. Type parsing: Unix timestamps, numeric scores, and text lengths.
 df = raw.copy()
 df["date"] = pd.to_datetime(df["timestamp"], unit="s", errors="coerce")
 for col in ["rating", "sentiment_score"]:
     df[col] = pd.to_numeric(df[col], errors="coerce")
 df["length"] = df["review_text"].astype("string").str.strip().str.len()
 
-# Drop duplicates, invalid rows, and 42 corrupted pre-2004 timestamps.
+# 2. Filtering: drop duplicates, invalid bounds, and 42 pre-2004 rows.
 valid = (df["rating"].between(1, 5) & df["sentiment_score"].between(0, 1)
          & (df["length"] >= 2) & (df["date"] >= "2004-01-01"))
 df = df.drop_duplicates("review_id").loc[valid].copy()
 
-# Trim top 1% lengths and compute z-scalers on primary split only (30k/40k).
+# 3. Trimming & dtypes: primary-only P99 trim (30k/40k) and downcasting.
 p99 = float(df.loc[df["split"] == "primary", "length"].quantile(0.99))
 df = df[df["length"] <= p99].copy()
 assert (df["rating"] % 1 == 0).all()
-
 star_dt = pd.CategoricalDtype([1, 2, 3, 4, 5], ordered=True)
 df["rating_int"] = df["rating"].astype("int8")
 df["rating_cat"] = df["rating_int"].astype(star_dt)
@@ -53,6 +52,7 @@ df["length"] = df["length"].astype("float32")
 df["split"] = df["split"].astype("category")
 df["flagged"] = (df["rating_int"] == 5) & (df["sentiment_score"] < 0.35)
 
+# 4. Feature engineering: primary-only z-scores and interaction term.
 prim = df[df["split"] == "primary"]
 scalers = dict(mu_s=prim["sentiment_score"].mean(), sd_s=prim["sentiment_score"].std(),
                mu_l=prim["length"].mean(), sd_l=prim["length"].std(),
@@ -104,13 +104,23 @@ print(f"Primary R2 = {r2_tr:.4f} | Holdout R2 = {r2_ho:.4f} | RMSE = {rmse:.4f}"
 
 CELL_5 = """import matplotlib.pyplot as plt
 import seaborn as sns
-from plot_helpers import plot_interaction_and_style
+from plot_helpers import style_panels
 
 sns.set_theme(style="whitegrid", context="paper", font_scale=1.0)
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 2.75), dpi=300)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 2.55), dpi=300)
+# Panel A: SnowNLP sentiment spread across 1-5 star ratings.
 sns.violinplot(data=df, x="rating_cat", y="sentiment_score", ax=ax1,
                inner="quartile", cut=0, color="#4C72B0", alpha=0.75, linewidth=0.9)
-plot_interaction_and_style(fig, ax1, ax2, df, ols_tbl["Coef"], scalers)  # plot_helpers.py
+# Panel B: Marginal HC3 OLS predictions at primary P25 vs. P75 review length.
+grid, (b0, b1, b2, b3) = np.linspace(0.05, 0.98, 100), ols_tbl["Coef"].values
+for name, pct, lv, col, ls in [("Short", "P25", scalers["p25"], "#2A9D8F", "-"),
+                               ("Long", "P75", scalers["p75"], "#E76F51", "--")]:
+    inter = ((grid - scalers["mu_s"]) / scalers["sd_s"]) * ((lv - scalers["mu_l"]) / scalers["sd_l"])
+    ax2.plot(grid, b0 + b1 * grid + b2 * lv + b3 * inter,
+             label=f"{name} ({pct} = {lv:.0f} chars)", color=col, ls=ls, lw=2.0)
+
+pct5 = 100.0 * df.loc[df["rating_int"] == 5, "flagged"].mean()
+style_panels(fig, ax1, ax2, pct5, 0.35)   # Axis labels & callout: plot_helpers.py
 fig.savefig("outputs/review_distortion_nb.svg", bbox_inches="tight")"""
 
 
@@ -166,7 +176,7 @@ def build_html(cells: list[tuple[str, str]], svg_b64: str) -> str:
 <style>
   @page {{
     size: letter portrait;
-    margin: 0.42in 0.48in 0.38in 0.48in;
+    margin: 0.36in 0.46in 0.32in 0.46in;
   }}
   * {{ box-sizing: border-box; }}
   body {{
@@ -250,8 +260,8 @@ def build_html(cells: list[tuple[str, str]], svg_b64: str) -> str:
   .codehilite pre {{
     margin: 0;
     font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
-    font-size: 7.7pt;
-    line-height: 1.22;
+    font-size: 7.45pt;
+    line-height: 1.19;
     white-space: pre;
   }}
   .out-row {{
@@ -260,26 +270,26 @@ def build_html(cells: list[tuple[str, str]], svg_b64: str) -> str:
   .out-pre {{
     margin: 0;
     font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
-    font-size: 7.6pt;
-    line-height: 1.22;
+    font-size: 7.4pt;
+    line-height: 1.19;
     color: #111827;
     white-space: pre;
   }}
   .fig-wrap {{
-    margin: 4px 0 6px 0;
+    margin: 4px 0 5px 0;
     text-align: center;
   }}
   .fig-wrap img {{
     width: 100%;
-    max-height: 2.38in;
+    max-height: 2.08in;
     object-fit: contain;
     display: block;
     margin: 0 auto;
   }}
   .notes {{
-    margin-top: 5px;
-    font-size: 7.9pt;
-    line-height: 1.35;
+    margin-top: 4px;
+    font-size: 7.7pt;
+    line-height: 1.32;
     color: #1f2937;
   }}
   .notes p {{

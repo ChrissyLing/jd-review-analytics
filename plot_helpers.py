@@ -1,30 +1,23 @@
 """Plotting helpers for JD.com review rating distortion analysis.
 
-Keeps styling, curve helpers, and annotations modular so the 2-page PDF
-stays readable at large font sizes.
+Keeps styling, callout annotations, and axis formatting modular while the
+main notebook PDF displays the core data, modeling, and plotting logic.
 """
 
 from __future__ import annotations
 
-from typing import Dict
-
 import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
 import seaborn as sns
 
 
-def plot_interaction_and_style(
+def style_panels(
     fig: plt.Figure,
     ax1: plt.Axes,
     ax2: plt.Axes,
-    df: pd.DataFrame,
-    coefs: pd.Series,
-    scalers: Dict[str, float],
+    pct5: float,
     cutoff: float = 0.35,
 ) -> None:
-    """Draw marginal OLS curves on ax2 and style both panels cleanly."""
-    pct5 = 100.0 * df.loc[df["rating_int"] == 5, "flagged"].mean()
+    """Apply labels, 5-star callout box, legend, and clean framing to both panels."""
     ax1.axhline(cutoff, color="#C44E52", ls="--", lw=1.1)
     ax1.axhspan(0, cutoff, color="#C44E52", alpha=0.07)
     ax1.annotate(
@@ -45,23 +38,6 @@ def plot_interaction_and_style(
         ylabel="SnowNLP sentiment [0, 1]",
         ylim=(-0.02, 1.04),
     )
-
-    grid = np.linspace(0.05, 0.98, 100)
-    b0, b1, b2, b3 = coefs.astype(float).values
-    for name, pct, lval, col, ls in [
-        ("Short", "P25", scalers["p25"], "#2A9D8F", "-"),
-        ("Long", "P75", scalers["p75"], "#E76F51", "--"),
-    ]:
-        z_s = (grid - scalers["mu_s"]) / scalers["sd_s"]
-        z_l = (lval - scalers["mu_l"]) / scalers["sd_l"]
-        ax2.plot(
-            grid,
-            b0 + b1 * grid + b2 * lval + b3 * (z_s * z_l),
-            label=f"{name} ({pct} = {lval:.0f} chars)",
-            color=col,
-            ls=ls,
-            lw=2.0,
-        )
     ax2.set(
         title="B. Longer reviews predict slightly lower ratings",
         xlabel="Sentiment score",
